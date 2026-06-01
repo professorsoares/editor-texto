@@ -1,0 +1,191 @@
+{
+  "version": 3,
+  "ui": {
+    "toolbar_style": "text_below",
+    "theme": "light"
+  },
+  "toolbars": [
+    {
+      "area": "top",
+      "buttons": [
+        {
+          "id": "btn_new",
+          "label": "Novo",
+          "icon": "assets/icons/new.png",
+          "shortcut": "Ctrl+N",
+          "macro_code": "app.trigger_action('open_new_tab')"
+        },
+        {
+          "id": "btn_open",
+          "label": "Abrir",
+          "icon": "assets/icons/open.png",
+          "shortcut": "Ctrl+O",
+          "macro_code": "app.trigger_action('open_file')"
+        },
+        {
+          "id": "btn_save",
+          "label": "Salvar",
+          "icon": "assets/icons/save.png",
+          "shortcut": "Ctrl+S",
+          "macro_code": "app.trigger_action('save_file')"
+        },
+        {
+          "id": "btn_find",
+          "label": "Localizar",
+          "icon": "assets/icons/find.png",
+          "shortcut": "Ctrl+F",
+          "macro_code": "app.trigger_action('find')"
+        },
+        {
+          "id": "btn_replace",
+          "label": "Substituir",
+          "icon": "assets/icons/replace.png",
+          "shortcut": "Ctrl+H",
+          "macro_code": "app.trigger_action('replace')"
+        },
+        {
+          "id": "btn_upper",
+          "label": "Maiúsculas",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+Shift+U",
+          "macro_code": "txt = editor.get_selection() or editor.get_text()\nif txt: editor.set_text(txt.upper())"
+        },
+        {
+          "id": "btn_lower",
+          "label": "Minúsculas",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+Shift+L",
+          "macro_code": "txt = editor.get_selection() or editor.get_text()\nif txt: editor.set_text(txt.lower())"
+        },
+        {
+          "id": "btn_timestamp",
+          "label": "Timestamp",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+T",
+          "macro_code": "import datetime as _dt\neditor.insert_text(_dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))"
+        },
+        {
+          "id": "btn_sort",
+          "label": "Ordenar linhas",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+Alt+O",
+          "macro_code": "lines = editor.get_text().splitlines()\nlines.sort()\neditor.set_text(\"\\n\".join(lines))"
+        },
+        {
+          "id": "btn_unique",
+          "label": "Remover duplicadas",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+Alt+U",
+          "macro_code": "lines = editor.get_text().splitlines()\nseen = set()\nout = []\nfor l in lines:\n    if l not in seen:\n        seen.add(l)\n        out.append(l)\neditor.set_text(\"\\n\".join(out))"
+        },
+        {
+          "id": "btn_prefix",
+          "label": "Adicionar prefixo",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+Alt+P",
+          "macro_code": "p = app.ask_input('Prefixo:')\nif p is None: p = ''\nlines = editor.get_text().splitlines()\neditor.set_text(\"\\n\".join([p + l for l in lines]))"
+        },
+        {
+          "id": "btn_remove_linebreaks",
+          "label": "Remover quebras",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+Alt+J",
+          "macro_code": "import re\ntxt = editor.get_selection() or editor.get_text()\nresult = re.sub(r'[ \\t]*\\n[ \\t]*', ' ', txt).strip()\neditor.set_text(result)"
+        },
+        {
+          "id": "btn_toggle_comment",
+          "label": "Alternar comentário",
+          "icon": "assets/icons/macro.png",
+          "shortcut": "Ctrl+/",
+          "macro_code": "sel = editor.get_selection()\ntext = editor.get_text()\nif sel:\n    lines = sel.split('\\n')\n    def toggle(line):\n        s = line.lstrip()\n        prefix = line[:len(line)-len(s)]\n        return prefix + (s[1:] if s.startswith('#') else '#' + s)\n    editor.replace_selection('\\n'.join(toggle(l) for l in lines))\nelse:\n    pos = editor.get_cursor_pos()\n    start = text.rfind('\\n', 0, pos) + 1\n    end = text.find('\\n', pos)\n    end = len(text) if end == -1 else end\n    line = text[start:end]\n    s = line.lstrip()\n    prefix = line[:len(line)-len(s)]\n    new_line = prefix + (s[1:] if s.startswith('#') else '#' + s)\n    editor.set_text(text[:start] + new_line + text[end:])"
+        }
+      ]
+    },
+    {
+      "area": "left",
+      "buttons": []
+    },
+    {
+      "area": "right",
+      "buttons": []
+    },
+    {
+      "area": "bottom",
+      "buttons": []
+    }
+  ],
+  "macro_groups": [
+    {
+      "id": "grp_texto",
+      "label": "Texto",
+      "macros": [
+        {
+          "id": "m_upper",
+          "label": "Maiúsculas",
+          "shortcut": "Ctrl+Shift+U",
+          "macro_code": "txt = editor.get_selection() or editor.get_text()\nif txt: editor.set_text(txt.upper())"
+        },
+        {
+          "id": "m_lower",
+          "label": "Minúsculas",
+          "shortcut": "Ctrl+Shift+L",
+          "macro_code": "txt = editor.get_selection() or editor.get_text()\nif txt: editor.set_text(txt.lower())"
+        },
+        {
+          "id": "m_timestamp",
+          "label": "Inserir timestamp",
+          "shortcut": "",
+          "macro_code": "import datetime as _dt\neditor.insert_text(_dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))"
+        },
+        {
+          "id": "m_remove_lb",
+          "label": "Remover quebras de linha",
+          "shortcut": "Ctrl+Alt+J",
+          "macro_code": "import re\ntxt = editor.get_selection() or editor.get_text()\nresult = re.sub(r'[ \\t]*\\n[ \\t]*', ' ', txt).strip()\neditor.set_text(result)"
+        }
+      ]
+    },
+    {
+      "id": "grp_linhas",
+      "label": "Linhas",
+      "macros": [
+        {
+          "id": "m_sort",
+          "label": "Ordenar linhas",
+          "shortcut": "Ctrl+Alt+O",
+          "macro_code": "lines = editor.get_text().splitlines()\nlines.sort()\neditor.set_text(\"\\n\".join(lines))"
+        },
+        {
+          "id": "m_unique",
+          "label": "Remover duplicadas",
+          "shortcut": "Ctrl+Alt+U",
+          "macro_code": "lines = editor.get_text().splitlines()\nseen = set()\nout = []\nfor l in lines:\n    if l not in seen:\n        seen.add(l)\n        out.append(l)\neditor.set_text(\"\\n\".join(out))"
+        },
+        {
+          "id": "m_prefix",
+          "label": "Adicionar prefixo",
+          "shortcut": "Ctrl+Alt+P",
+          "macro_code": "p = app.ask_input('Prefixo:')\nif p is None: p = ''\nlines = editor.get_text().splitlines()\neditor.set_text(\"\\n\".join([p + l for l in lines]))"
+        }
+      ]
+    },
+    {
+      "id": "grp_codigo",
+      "label": "Código",
+      "macros": [
+        {
+          "id": "m_comment",
+          "label": "Alternar comentário",
+          "shortcut": "Ctrl+/",
+          "macro_code": "sel = editor.get_selection()\ntext = editor.get_text()\nif sel:\n    lines = sel.split('\\n')\n    def toggle(line):\n        s = line.lstrip()\n        prefix = line[:len(line)-len(s)]\n        return prefix + (s[1:] if s.startswith('#') else '#' + s)\n    editor.replace_selection('\\n'.join(toggle(l) for l in lines))\nelse:\n    pos = editor.get_cursor_pos()\n    start = text.rfind('\\n', 0, pos) + 1\n    end = text.find('\\n', pos)\n    end = len(text) if end == -1 else end\n    line = text[start:end]\n    s = line.lstrip()\n    prefix = line[:len(line)-len(s)]\n    new_line = prefix + (s[1:] if s.startswith('#') else '#' + s)\n    editor.set_text(text[:start] + new_line + text[end:])"
+        }
+      ]
+    }
+  ],
+  "editor": {
+    "word_wrap": true,
+    "font_family": "Consolas",
+    "font_size": 12,
+    "show_line_numbers": true
+  }
+}
